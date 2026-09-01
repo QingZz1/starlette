@@ -214,6 +214,17 @@ class Route(BaseRoute):
         path: str,
         endpoint: typing.Callable[..., typing.Any],
         *,
+        name: typing.Optional[str] = None,
+        include_in_schema: bool = True,
+        middleware: typing.Optional[typing.Sequence[Middleware]] = None,
+    ) -> None:
+        self.path = path
+        self.endpoint = endpoint
+    def __init__(
+        self,
+        path: str,
+        endpoint: typing.Callable[..., typing.Any],
+        *,
         methods: typing.Optional[typing.List[str]] = None,
         name: typing.Optional[str] = None,
         include_in_schema: bool = True,
